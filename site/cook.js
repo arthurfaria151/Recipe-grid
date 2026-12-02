@@ -234,7 +234,7 @@
     }
     if (t.status === 'ringing' || t.status === 'over') {
       var extra = extraMinutes(def);
-      return '<p class="timer-big">' + (t.status === 'ringing' ? 'Time\'s up' : 'Timer done') + '</p>' +
+      return '<p class="timer-word">' + (t.status === 'ringing' ? 'Time\'s up' : 'Timer done') + '</p>' +
         (def.ready ? '<p class="ready">' + h(def.ready) + '</p>' : '') +
         '<div class="timer-row">' +
         (t.status === 'ringing' ? '<button type="button" class="btn btn-primary" data-action="alarm-stop" data-step="' + id + '">Stop alarm</button>' : '') +
@@ -345,10 +345,7 @@
     },
     'continue': function () { state.view = 'cook'; save(); render(); focusCurrent(); },
     overview: function () { state.view = 'overview'; nudge = null; save(); render(); focusCurrent(); },
-    restart: function () {
-      var have = {};
-      state = fresh(); state.have = have; nudge = null; save(); render(); focusCurrent();
-    },
+    restart: function () { state = fresh(); nudge = null; save(); render(); focusCurrent(); },
     next: function () {
       var cur = current();
       var t = cur.timer ? timerOf(cur.id) : null;

@@ -143,6 +143,7 @@ input:checked ~ .name { color: var(--pencil); text-decoration: line-through; }
 .timer p { margin: 0; }
 .timer-label { font-weight: 700; }
 .timer-big { font-family: var(--mono); font-size: 56px; line-height: 1; }
+.timer-word { font-size: 40px; font-weight: 700; line-height: 1.1; }
 .timer.is-ringing { background: var(--amber); border-color: var(--ink); }
 .timer.is-nudged { border: 3px solid var(--ink); }
 .nudge { font-weight: 700; }

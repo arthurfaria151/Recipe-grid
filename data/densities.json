@@ -1,0 +1,443 @@
+{
+  "note": "Densities in grams per millilitre. Copied from cooking-density, which derives them from USDA FoodData Central portion weights. Cross-check figures are grams per US cup from ExactCup. See THIRD_PARTY_NOTICES.md.",
+  "sources": {
+    "cooking-density": {
+      "url": "https://github.com/KaladinX/cooking-density",
+      "commit": "3998d90da73053f1948f66aeacc924e5b7690a4c",
+      "file": "data/ingredients.json",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2026 KieranVR"
+    },
+    "exactcup": {
+      "url": "https://github.com/exactcup/ingredient-density-dataset",
+      "commit": "699ae7e543a26c8a2d7d83c315472a54e6a87d6f",
+      "file": "ingredient-density.json",
+      "license": "CC BY 4.0",
+      "credit": "ExactCup (https://exactcup.github.io/)",
+      "changes": "Only grams-per-US-cup figures for a few ingredients are used, as a cross-check."
+    },
+    "usda": {
+      "name": "USDA FoodData Central, SR Legacy (2018-04)",
+      "url": "https://fdc.nal.usda.gov/",
+      "license": "Public domain (CC0 1.0)"
+    }
+  },
+  "foods": {
+    "baking-soda": {
+      "name": "baking soda",
+      "display": "g",
+      "gPerMl": 0.933267,
+      "form": "default",
+      "fdcId": 175040,
+      "usda": "Leavening agents, baking soda",
+      "source": "cooking-density",
+      "datasetId": "leavening-agents-baking-soda"
+    },
+    "black-pepper": {
+      "name": "ground black pepper",
+      "display": "g",
+      "gPerMl": 0.466634,
+      "form": "ground",
+      "fdcId": 170931,
+      "usda": "Spices, pepper, black",
+      "source": "cooking-density",
+      "datasetId": "spices-pepper-black"
+    },
+    "bread": {
+      "name": "bread",
+      "display": "count",
+      "gPerMl": null,
+      "fdcId": null,
+      "usda": null,
+      "source": "counted",
+      "counts": {
+        "slice": {
+          "grams": null,
+          "usdaPortionId": null,
+          "note": "counted, not weighed"
+        }
+      }
+    },
+    "butter-unsalted": {
+      "name": "unsalted butter",
+      "display": "g",
+      "gPerMl": 0.959473,
+      "form": "default",
+      "fdcId": 173430,
+      "usda": "Butter, without salt",
+      "source": "cooking-density",
+      "datasetId": "butter-without-salt",
+      "crossCheck": {
+        "source": "exactcup",
+        "slug": "butter",
+        "gramsPerUsCup": 227
+      }
+    },
+    "celery": {
+      "name": "celery",
+      "display": "count",
+      "gPerMl": 0.426902,
+      "form": "chopped",
+      "fdcId": 169988,
+      "usda": "Celery, raw",
+      "source": "cooking-density",
+      "datasetId": "celery-raw",
+      "counts": {
+        "stalk": {
+          "grams": 40,
+          "usdaPortionId": 85828,
+          "note": "stalk, medium (7-1/2\" - 8\" long)"
+        }
+      }
+    },
+    "chickpeas-drained": {
+      "name": "chickpeas, drained",
+      "display": "g",
+      "gPerMl": 0.642466,
+      "form": "drained-rinsed",
+      "fdcId": 173801,
+      "usda": "Chickpeas (garbanzo beans, bengal gram), mature seeds, canned, drained, rinsed in tap water",
+      "source": "cooking-density",
+      "datasetId": "chickpeas-garbanzo-beans-bengal-gram-mature-seeds-canned-drained-rinsed-in-tap-water"
+    },
+    "cocoa-unsweetened": {
+      "name": "unsweetened cocoa powder",
+      "display": "g",
+      "gPerMl": 0.363501,
+      "form": "default",
+      "fdcId": 169593,
+      "usda": "Cocoa, dry powder, unsweetened",
+      "source": "cooking-density",
+      "datasetId": "cocoa-dry-powder-unsweetened",
+      "crossCheck": {
+        "source": "exactcup",
+        "slug": "cocoa-powder",
+        "gramsPerUsCup": 85
+      }
+    },
+    "cucumber": {
+      "name": "cucumber, sliced",
+      "display": "g",
+      "gPerMl": 0.439582,
+      "form": "slices",
+      "fdcId": 168409,
+      "usda": "Cucumber, with peel, raw",
+      "source": "cooking-density",
+      "datasetId": "cucumber-with-peel-raw"
+    },
+    "cumin-seed": {
+      "name": "cumin seeds",
+      "display": "g",
+      "gPerMl": 0.405768,
+      "form": "whole",
+      "fdcId": 170923,
+      "usda": "Spices, cumin seed",
+      "source": "cooking-density",
+      "datasetId": "spices-cumin-seed"
+    },
+    "egg": {
+      "name": "eggs",
+      "display": "count",
+      "gPerMl": null,
+      "fdcId": 171287,
+      "usda": "Egg, whole, raw, fresh",
+      "source": "cooking-density",
+      "datasetId": "eggSizes",
+      "counts": {
+        "large": {
+          "grams": 50,
+          "usdaPortionId": null,
+          "note": "edible part of one large egg, without the shell (SR Legacy NDB 01123)"
+        }
+      }
+    },
+    "espresso": {
+      "name": "brewed espresso",
+      "display": "ml",
+      "gPerMl": 1.000895,
+      "form": "default",
+      "fdcId": 171891,
+      "usda": "Beverages, coffee, brewed, espresso, restaurant-prepared",
+      "source": "cooking-density",
+      "datasetId": "beverages-coffee-brewed-espresso-restaurant-prepared"
+    },
+    "flour-all-purpose": {
+      "name": "all-purpose flour",
+      "display": "g",
+      "gPerMl": 0.528344,
+      "form": "default",
+      "fdcId": 168894,
+      "usda": "Wheat flour, white, all-purpose, enriched, bleached",
+      "source": "cooking-density",
+      "datasetId": "wheat-flour-white-all-purpose-enriched-bleached",
+      "crossCheck": {
+        "source": "exactcup",
+        "slug": "all-purpose-flour",
+        "gramsPerUsCup": 120
+      }
+    },
+    "garlic": {
+      "name": "garlic",
+      "display": "count",
+      "gPerMl": 0.574838,
+      "form": "default",
+      "fdcId": 169230,
+      "usda": "Garlic, raw",
+      "source": "cooking-density",
+      "datasetId": "garlic-raw",
+      "counts": {
+        "clove": {
+          "grams": 3,
+          "usdaPortionId": 84480,
+          "note": "clove"
+        }
+      }
+    },
+    "honey": {
+      "name": "honey",
+      "display": "g",
+      "gPerMl": 1.432869,
+      "form": "default",
+      "fdcId": 169640,
+      "usda": "Honey",
+      "source": "cooking-density",
+      "datasetId": "honey",
+      "crossCheck": {
+        "source": "exactcup",
+        "slug": "honey",
+        "gramsPerUsCup": 340
+      }
+    },
+    "lemon-juice": {
+      "name": "lemon juice",
+      "display": "ml",
+      "gPerMl": 1.031328,
+      "form": "default",
+      "fdcId": 167747,
+      "usda": "Lemon juice, raw",
+      "source": "cooking-density",
+      "datasetId": "lemon-juice-raw"
+    },
+    "mayonnaise": {
+      "name": "mayonnaise",
+      "display": "g",
+      "gPerMl": 0.929886,
+      "form": "default",
+      "fdcId": 171009,
+      "usda": "Salad dressing, mayonnaise, regular",
+      "source": "cooking-density",
+      "datasetId": "salad-dressing-mayonnaise-regular"
+    },
+    "mustard-yellow": {
+      "name": "yellow mustard",
+      "display": "g",
+      "gPerMl": 1.052461,
+      "form": "default",
+      "fdcId": 172234,
+      "usda": "Mustard, prepared, yellow",
+      "source": "cooking-density",
+      "datasetId": "mustard-prepared-yellow"
+    },
+    "noodles-dry": {
+      "name": "dried noodles",
+      "display": "g",
+      "gPerMl": null,
+      "fdcId": null,
+      "usda": null,
+      "source": "stated by weight",
+      "note": "Amount is given by weight, so no density is needed."
+    },
+    "olive-oil": {
+      "name": "olive oil",
+      "display": "ml",
+      "gPerMl": 0.912979,
+      "form": "default",
+      "fdcId": 171413,
+      "usda": "Oil, olive, salad or cooking",
+      "source": "cooking-density",
+      "datasetId": "oil-olive-salad-or-cooking",
+      "crossCheck": {
+        "source": "exactcup",
+        "slug": "olive-oil",
+        "gramsPerUsCup": 216
+      }
+    },
+    "onion": {
+      "name": "onion",
+      "display": "count",
+      "gPerMl": 0.67628,
+      "form": "chopped",
+      "fdcId": 170000,
+      "usda": "Onions, raw",
+      "source": "cooking-density",
+      "datasetId": "onions-raw",
+      "counts": {
+        "large": {
+          "grams": 150,
+          "usdaPortionId": 85858,
+          "note": "large"
+        },
+        "medium": {
+          "grams": 110,
+          "usdaPortionId": 85860,
+          "note": "medium (2-1/2\" dia)"
+        },
+        "small": {
+          "grams": 70,
+          "usdaPortionId": 85862,
+          "note": "small"
+        }
+      }
+    },
+    "peanut-butter": {
+      "name": "smooth peanut butter",
+      "display": "g",
+      "gPerMl": 1.090502,
+      "form": "default",
+      "fdcId": 174266,
+      "usda": "Peanut butter, smooth style, with salt (Includes foods for USDA's Food Distribution Program)",
+      "source": "cooking-density",
+      "datasetId": "peanut-butter-smooth-style-with-salt-includes-foods-for-usda-s-food-distribution-program",
+      "crossCheck": {
+        "source": "exactcup",
+        "slug": "peanut-butter",
+        "gramsPerUsCup": 256
+      }
+    },
+    "red-lentils": {
+      "name": "red lentils",
+      "display": "g",
+      "gPerMl": 0.811537,
+      "form": "default",
+      "fdcId": 172420,
+      "usda": "Lentils, raw",
+      "source": "cooking-density",
+      "datasetId": "lentils-raw"
+    },
+    "salt-table": {
+      "name": "table salt",
+      "display": "g",
+      "gPerMl": 1.234212,
+      "form": "default",
+      "fdcId": 173468,
+      "usda": "Salt, table",
+      "source": "cooking-density",
+      "datasetId": "salt-table",
+      "crossCheck": {
+        "source": "exactcup",
+        "slug": "salt",
+        "gramsPerUsCup": 273
+      }
+    },
+    "sesame-oil": {
+      "name": "sesame oil",
+      "display": "ml",
+      "gPerMl": 0.921432,
+      "form": "default",
+      "fdcId": 171016,
+      "usda": "Oil, sesame, salad or cooking",
+      "source": "cooking-density",
+      "datasetId": "oil-sesame-salad-or-cooking"
+    },
+    "soy-sauce": {
+      "name": "soy sauce",
+      "display": "ml",
+      "gPerMl": 1.077822,
+      "form": "default",
+      "fdcId": 174277,
+      "usda": "Soy sauce made from soy and wheat (shoyu)",
+      "source": "cooking-density",
+      "datasetId": "soy-sauce-made-from-soy-and-wheat-shoyu"
+    },
+    "spring-onion": {
+      "name": "spring onions",
+      "display": "count",
+      "gPerMl": 0.422675,
+      "form": "chopped",
+      "fdcId": 170005,
+      "usda": "Onions, spring or scallions (includes tops and bulb), raw",
+      "source": "cooking-density",
+      "datasetId": "onions-spring-or-scallions-includes-tops-and-bulb-raw",
+      "counts": {
+        "large": {
+          "grams": 25,
+          "usdaPortionId": 85880,
+          "note": "large"
+        },
+        "medium": {
+          "grams": 15,
+          "usdaPortionId": 85881,
+          "note": "medium (4-1/8\" long)"
+        }
+      }
+    },
+    "stock": {
+      "name": "stock",
+      "display": "ml",
+      "gPerMl": 1.014421,
+      "form": "default",
+      "fdcId": 172884,
+      "usda": "Soup, stock, chicken, home-prepared",
+      "source": "cooking-density",
+      "datasetId": "soup-stock-chicken-home-prepared"
+    },
+    "sugar-granulated": {
+      "name": "granulated sugar",
+      "display": "g",
+      "gPerMl": 0.845351,
+      "form": "default",
+      "fdcId": 169655,
+      "usda": "Sugars, granulated",
+      "source": "cooking-density",
+      "datasetId": "sugars-granulated",
+      "crossCheck": {
+        "source": "exactcup",
+        "slug": "granulated-sugar",
+        "gramsPerUsCup": 200
+      }
+    },
+    "tomatoes-crushed": {
+      "name": "crushed tomatoes",
+      "display": "g",
+      "gPerMl": 1.022874,
+      "form": "default",
+      "fdcId": 170501,
+      "usda": "Tomatoes, crushed, canned",
+      "source": "cooking-density",
+      "datasetId": "tomatoes-crushed-canned"
+    },
+    "vanilla-extract": {
+      "name": "vanilla extract",
+      "display": "ml",
+      "gPerMl": 0.879165,
+      "form": "default",
+      "fdcId": 173471,
+      "usda": "Vanilla extract",
+      "source": "cooking-density",
+      "datasetId": "vanilla-extract"
+    },
+    "vinegar-cider": {
+      "name": "cider vinegar",
+      "display": "ml",
+      "gPerMl": 1.010194,
+      "form": "default",
+      "fdcId": 173469,
+      "usda": "Vinegar, cider",
+      "source": "cooking-density",
+      "datasetId": "vinegar-cider"
+    },
+    "water": {
+      "name": "water",
+      "display": "ml",
+      "gPerMl": 1.0,
+      "fdcId": null,
+      "usda": null,
+      "source": "physical constant",
+      "crossCheck": {
+        "source": "exactcup",
+        "slug": "water",
+        "gramsPerUsCup": 237
+      }
+    }
+  }
+}

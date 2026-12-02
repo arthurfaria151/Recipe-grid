@@ -1,0 +1,21 @@
+{
+  "name": "adhd-recipe-grid",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Recipes laid out as a grid, with every amount printed at the step that uses it, checked against USDA densities.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.js",
+    "check": "node scripts/build.js --check-only",
+    "test": "node --test test/*.test.js",
+    "test:e2e": "node scripts/build.js && node --test --test-concurrency=1 e2e/*.e2e.js",
+    "serve": "node scripts/serve.js dist 8080"
+  },
+  "devDependencies": {
+    "@fontsource/atkinson-hyperlegible": "^5.3.0",
+    "@fontsource/ibm-plex-mono": "^5.3.0"
+  }
+}

@@ -1,9 +1,9 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, readFileSync, existsSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, existsSync, rmSync, cpSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { build } from '../scripts/build.js';
+import { build, ROOT } from '../scripts/build.js';
 
 let out;
 let result;
@@ -54,6 +54,21 @@ test('the brownie grid keeps the photo\'s merged cells, plus the added cooling c
   assert.match(html, /<td class="g-act" rowspan="9" data-grid-step="bake">bake<br>350°F<br>175°C<br>30–40 min/);
   assert.match(html, /<td class="g-blank" rowspan="4" colspan="3"><\/td>/);
   assert.match(html, /⅓ cup · 29 g<\/span> unsweetened cocoa powder/);
+});
+
+// Everything here happens inside a temporary folder, so a broken guard can only empty that.
+test('refuses to build into a folder holding the project, which it would otherwise empty', () => {
+  const parent = mkdtempSync(join(tmpdir(), 'recipe-grid-guard-'));
+  try {
+    const root = join(parent, 'project');
+    for (const dir of ['data', 'site', 'recipes']) cpSync(join(ROOT, dir), join(root, dir), { recursive: true });
+    writeFileSync(join(root, 'package.json'), '{}');
+    assert.throws(() => build({ root, out: root, log: () => {} }), /Refusing to build/);
+    assert.throws(() => build({ root, out: parent, log: () => {} }), /Refusing to build/);
+    assert.ok(existsSync(join(root, 'package.json')) && existsSync(join(root, 'recipes')));
+  } finally {
+    rmSync(parent, { recursive: true, force: true });
+  }
 });
 
 test('the checks page shows the photographed card\'s four errors', () => {

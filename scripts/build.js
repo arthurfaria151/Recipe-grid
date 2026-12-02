@@ -44,7 +44,12 @@ export function build({ root = ROOT, out = join(root, 'dist'), checkOnly = false
 
   const photoChecked = prepareRecipe(photo, densities.foods, glossary);
 
-  rmSync(out, { recursive: true, force: true });
+  // The output folder is deleted first, so never accept the project itself or a parent of it.
+  const target = resolve(out);
+  if (resolve(root).startsWith(target) || existsSync(join(target, 'package.json'))) {
+    throw new Error(`Refusing to build into ${target}: it holds the project, and the build empties its output folder`);
+  }
+  rmSync(target, { recursive: true, force: true });
   mkdirSync(join(out, 'assets', 'fonts'), { recursive: true });
   writeFileSync(join(out, 'index.html'), renderIndex(prepared));
   writeFileSync(join(out, 'checks.html'), renderChecks(prepared, photoChecked, densities));

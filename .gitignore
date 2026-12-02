@@ -1,7 +1,7 @@
 node_modules/
 dist/
 test-results/
-.forge/screenshots/tmp/
+.forge/screenshots/
 *.log
 .DS_Store
 .forge/template-photo.jpg

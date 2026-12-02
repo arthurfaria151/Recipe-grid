@@ -1,0 +1,44 @@
+{
+  "id": "photo-card",
+  "title": "Brownies, exactly as printed on the photographed card",
+  "note": "Every number below is copied from the template photo, including its mistakes. The checker must find exactly four of them.",
+  "system": "us",
+  "oven": { "f": 350, "c": 170 },
+  "ingredients": [
+    { "id": "butter", "food": "butter-unsalted", "amount": "4 oz", "metric": "115 g", "name": "unsalted butter" },
+    { "id": "sugar", "food": "sugar-granulated", "amount": "1 cup", "metric": "200 g", "name": "sugar" },
+    { "id": "vanilla", "food": "vanilla-extract", "amount": "1/4 tsp", "metric": "2.5 mL", "name": "vanilla extract" },
+    { "id": "espresso", "food": "espresso", "amount": "4 tbsp", "metric": "60 mL", "name": "fresh brewed espresso or very strong coffee", "note": "1 shot" },
+    { "id": "eggs", "food": "egg", "amount": "2 large", "metric": "100 g", "name": "eggs" },
+    { "id": "flour", "food": "flour-all-purpose", "amount": "1/2 cup", "metric": "80 g", "name": "all-purpose flour" },
+    { "id": "cocoa", "food": "cocoa-unsweetened", "amount": "1/3 cup", "metric": "80 g", "name": "Hershey's cocoa powder" },
+    { "id": "soda", "food": "baking-soda", "amount": "1/4 tsp", "metric": "1.3 g", "name": "baking soda" },
+    { "id": "salt", "food": "salt-table", "amount": "1/4 tsp", "metric": "1.5 g", "name": "table salt" }
+  ],
+  "before": [
+    { "id": "pan", "verb": "Butter and flour", "short": "pan", "text": "an 8x8-in pan", "grid": "Butter and flour an 8x8-in pan" },
+    { "id": "preheat", "verb": "Preheat", "short": "oven", "text": "oven to {oven}", "grid": "Preheat oven to {oven}" }
+  ],
+  "tree": {
+    "id": "bake", "verb": "Bake", "short": "bake", "text": "at {oven}", "grid": ["bake", "{ovenF}", "{ovenC}", "30 to 40 min"],
+    "children": [{
+      "id": "fold", "verb": "Fold in", "short": "fold in", "text": "fold in",
+      "children": [
+        {
+          "id": "mix2", "verb": "Mix", "short": "mix", "text": "mix",
+          "children": [
+            {
+              "id": "mix1", "verb": "Mix", "short": "mix", "text": "mix",
+              "children": [
+                { "id": "melt", "verb": "Melt", "short": "melt", "text": "melt", "children": [{ "use": "butter" }] },
+                { "use": "sugar" }, { "use": "vanilla" }, { "use": "espresso" }
+              ]
+            },
+            { "use": "eggs" }
+          ]
+        },
+        { "use": "flour" }, { "use": "cocoa" }, { "use": "soda" }, { "use": "salt" }
+      ]
+    }]
+  }
+}

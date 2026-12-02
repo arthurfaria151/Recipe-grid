@@ -1,0 +1,89 @@
+{
+  "id": "peanut-sesame-noodles",
+  "title": "Peanut sesame noodles",
+  "blurb": "Noodles in a whisked peanut sauce with crunchy cucumber. The sauce and the noodles are made separately and meet at the end; the grid shows where.",
+  "makes": "2 bowls",
+  "kind": "Stovetop",
+  "system": "us",
+  "equipment": [
+    { "name": "big pot with a lid", "wash": true },
+    { "name": "colander", "wash": true },
+    { "name": "mixing bowl", "wash": true },
+    { "name": "whisk or fork", "wash": true },
+    { "name": "knife and chopping board", "wash": true },
+    { "name": "measuring cups and spoons", "wash": true }
+  ],
+  "ingredients": [
+    { "id": "pb", "food": "peanut-butter", "amount": "1/4 cup", "name": "smooth peanut butter" },
+    { "id": "soy", "food": "soy-sauce", "amount": "3 tbsp", "name": "soy sauce" },
+    { "id": "vinegar", "food": "vinegar-cider", "amount": "1 tbsp", "name": "rice vinegar or cider vinegar" },
+    { "id": "honey", "food": "honey", "amount": "1 tbsp", "name": "honey" },
+    { "id": "sesame", "food": "sesame-oil", "amount": "2 tsp", "name": "toasted sesame oil" },
+    { "id": "garlic", "food": "garlic", "amount": "1 clove", "name": "garlic" },
+    { "id": "water", "food": "water", "amount": "2 tbsp", "name": "warm water" },
+    { "id": "cucumber", "food": "cucumber", "amount": "1 cup", "name": "cucumber, sliced" },
+    { "id": "scallions", "food": "spring-onion", "amount": "2 medium", "name": "spring onions" },
+    { "id": "noodles", "food": "noodles-dry", "amount": "8 oz", "name": "dried noodles or spaghetti" }
+  ],
+  "before": [
+    {
+      "id": "water-on", "verb": "Boil", "short": "put the water on", "active": 1,
+      "text": "a big pot of water: fill it two-thirds full, put the lid on and turn the heat to high. Start the timer and go on.",
+      "grid": "Put a big pot of water on to boil",
+      "timer": { "min": 10, "label": "Water heating", "background": true, "ready": "Lift the lid. Big bubbles that keep rolling mean it's boiling. Turn it down to medium until the noodles go in." }
+    }
+  ],
+  "tree": {
+    "id": "toss", "verb": "Toss", "short": "toss it all together", "active": 2,
+    "text": "the noodles with the sauce, cucumber and spring onions until every noodle is coated.",
+    "grid": "toss",
+    "children": [
+      {
+        "id": "whisk", "verb": "Whisk", "short": "make the sauce", "active": 3,
+        "text": "these with the garlic in the mixing bowl until smooth. It looks lumpy at first; keep going for about a minute.",
+        "grid": "whisk",
+        "children": [
+          { "use": "pb" }, { "use": "soy" }, { "use": "vinegar" }, { "use": "honey" }, { "use": "sesame" },
+          {
+            "id": "mince", "verb": "Mince", "short": "mince the garlic", "active": 2, "prep": true,
+            "text": "the garlic: peel it, then chop it as small as you can.",
+            "grid": "mince",
+            "children": [{ "use": "garlic" }]
+          },
+          { "use": "water" }
+        ]
+      },
+      {
+        "id": "slice-cucumber", "verb": "Slice", "short": "slice the cucumber", "active": 2, "prep": true,
+        "text": "the cucumber thinly until you have the amount below, then cut the slices in half.",
+        "grid": "slice",
+        "children": [{ "use": "cucumber" }]
+      },
+      {
+        "id": "slice-onions", "verb": "Slice", "short": "slice the spring onions", "active": 1, "prep": true,
+        "text": "the spring onions thinly, green parts too. Cut off the roots first.",
+        "grid": "slice",
+        "children": [{ "use": "scallions" }]
+      },
+      {
+        "id": "drain", "verb": "Drain", "short": "drain the noodles", "active": 2,
+        "text": "the noodles in the colander, then run cold water over them for a few seconds so they don't stick together.",
+        "grid": "drain",
+        "children": [
+          {
+            "id": "cook", "verb": "Cook", "short": "cook the noodles", "active": 1, "needs": "water-on",
+            "text": "the noodles in the boiling water, lid off. Stir once right after they go in. If the packet gives a different time, change the timer to match.",
+            "explain": "Boil the noodles without a lid. Stirring once at the start stops them clumping. Bite one when the timer goes: soft all the way through means done.",
+            "grid": ["cook", "8–10 min"],
+            "wait": {
+              "min": 8, "max": 10, "label": "Noodles cooking", "adjustable": true,
+              "ready": "Bite a noodle. Soft all the way through means done; chalky in the middle means 1 more minute.",
+              "whileYouWait": "Put out two bowls and forks."
+            },
+            "children": [{ "use": "noodles" }]
+          }
+        ]
+      }
+    ]
+  }
+}

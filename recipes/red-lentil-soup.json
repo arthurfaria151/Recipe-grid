@@ -1,0 +1,85 @@
+{
+  "id": "red-lentil-soup",
+  "title": "Red lentil soup",
+  "blurb": "A thick, cheap soup from cupboard staples. Three timed steps on the stove, and the timer reminds you to stir while it simmers.",
+  "makes": "4 bowls",
+  "kind": "Stovetop",
+  "system": "us",
+  "equipment": [
+    { "name": "large saucepan with a lid", "wash": true },
+    { "name": "knife and chopping board", "wash": true },
+    { "name": "sieve", "wash": true },
+    { "name": "wooden spoon", "wash": true },
+    { "name": "measuring cups and spoons", "wash": true },
+    { "name": "can opener", "wash": false }
+  ],
+  "ingredients": [
+    { "id": "onion", "food": "onion", "amount": "1 medium", "name": "onion" },
+    { "id": "oil", "food": "olive-oil", "amount": "2 tbsp", "name": "olive oil" },
+    { "id": "garlic", "food": "garlic", "amount": "2 cloves", "name": "garlic" },
+    { "id": "cumin", "food": "cumin-seed", "amount": "1 tsp", "name": "cumin seeds (or ground cumin)" },
+    { "id": "lentils", "food": "red-lentils", "amount": "1 cup", "name": "red lentils" },
+    { "id": "tomatoes", "food": "tomatoes-crushed", "amount": "14.5 oz", "name": "crushed tomatoes (1 can)" },
+    { "id": "stock", "food": "stock", "amount": "4 cups", "name": "chicken or vegetable stock" },
+    { "id": "lemon", "food": "lemon-juice", "amount": "1 tbsp", "name": "lemon juice" },
+    { "id": "salt", "food": "salt-table", "amount": "1/2 tsp", "name": "salt, then more to taste" }
+  ],
+  "tree": {
+    "id": "finish", "verb": "Stir in", "short": "finish the soup", "active": 2,
+    "text": "the lemon juice and salt, then taste. Add more salt if it tastes flat.",
+    "grid": "stir in",
+    "children": [
+      {
+        "id": "simmer", "verb": "Simmer", "short": "simmer the soup", "active": 3,
+        "text": "the soup: add these, bring it to a boil, then turn the heat down so it bubbles gently. Start the timer once it's bubbling.",
+        "grid": ["simmer", "20–25 min"],
+        "wait": {
+          "min": 20, "max": 25, "label": "Soup simmering",
+          "remind": { "every": 5, "text": "Give the soup a stir, scraping the bottom of the pan." },
+          "ready": "Done when the lentils have fallen apart and the soup is thick. Too thick? Stir in a splash of water.",
+          "whileYouWait": "Wash the chopping board and knife."
+        },
+        "children": [
+          {
+            "id": "fry", "verb": "Fry", "short": "fry the garlic and cumin", "active": 0,
+            "text": "these with the onion for 1 minute, stirring, until it smells strong.",
+            "grid": ["fry", "1 min"],
+            "wait": { "min": 1, "label": "Garlic frying", "attend": true, "ready": "That's it. Go on before the garlic turns brown." },
+            "children": [
+              {
+                "id": "soften", "verb": "Soften", "short": "soften the onion", "active": 1,
+                "text": "the onion: warm the oil in the saucepan over medium heat, add the onion and stir every minute or so.",
+                "grid": ["soften", "5–7 min"],
+                "wait": { "min": 5, "max": 7, "label": "Onion softening", "attend": true, "ready": "Done when the onion is soft and see-through at the edges." },
+                "children": [
+                  {
+                    "id": "chop", "verb": "Chop", "short": "chop the onion", "active": 4, "prep": true,
+                    "text": "the onion: cut off both ends, peel it, cut it in half and chop it into small pieces.",
+                    "grid": "chop",
+                    "children": [{ "use": "onion" }]
+                  },
+                  { "use": "oil" }
+                ]
+              },
+              {
+                "id": "mince", "verb": "Mince", "short": "mince the garlic", "active": 2, "prep": true,
+                "text": "the garlic: peel the cloves, then chop them as small as you can.",
+                "grid": "mince",
+                "children": [{ "use": "garlic" }]
+              },
+              { "use": "cumin" }
+            ]
+          },
+          {
+            "id": "rinse", "verb": "Rinse", "short": "rinse the lentils", "active": 1, "prep": true,
+            "text": "the lentils in the sieve under cold water for about 30 seconds.",
+            "grid": "rinse",
+            "children": [{ "use": "lentils" }]
+          },
+          { "use": "tomatoes" }, { "use": "stock" }
+        ]
+      },
+      { "use": "lemon" }, { "use": "salt" }
+    ]
+  }
+}

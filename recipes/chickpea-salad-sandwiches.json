@@ -1,0 +1,61 @@
+{
+  "id": "chickpea-salad-sandwiches",
+  "title": "Chickpea salad sandwiches",
+  "blurb": "A no-cook lunch in about 10 minutes: mashed chickpeas with crunchy celery, on bread.",
+  "makes": "2 sandwiches",
+  "kind": "No cooking",
+  "system": "us",
+  "equipment": [
+    { "name": "sieve or colander", "wash": true },
+    { "name": "mixing bowl", "wash": true },
+    { "name": "fork or potato masher", "wash": true },
+    { "name": "knife and chopping board", "wash": true },
+    { "name": "measuring spoons", "wash": true },
+    { "name": "can opener", "wash": false }
+  ],
+  "ingredients": [
+    { "id": "chickpeas", "food": "chickpeas-drained", "amount": "1 1/2 cups", "name": "canned chickpeas, drained (about one 15 oz can)" },
+    { "id": "celery", "food": "celery", "amount": "1 stalk", "name": "celery" },
+    { "id": "mayo", "food": "mayonnaise", "amount": "3 tbsp", "name": "mayonnaise" },
+    { "id": "lemon", "food": "lemon-juice", "amount": "2 tsp", "name": "lemon juice" },
+    { "id": "mustard", "food": "mustard-yellow", "amount": "1 tsp", "name": "yellow mustard" },
+    { "id": "salt", "food": "salt-table", "amount": "1/4 tsp", "name": "salt" },
+    { "id": "pepper", "food": "black-pepper", "amount": "1/4 tsp", "name": "ground black pepper" },
+    { "id": "bread", "food": "bread", "amount": "4 slices", "name": "bread" }
+  ],
+  "tree": {
+    "id": "spread", "verb": "Spread", "short": "make the sandwiches", "active": 2,
+    "text": "the filling over two slices of bread and put the other two on top. Cut in half.",
+    "grid": "spread",
+    "children": [
+      {
+        "id": "mix", "verb": "Mix", "short": "mix the filling", "active": 1,
+        "text": "the celery and these into the mashed chickpeas until everything is coated.",
+        "grid": "mix",
+        "children": [
+          {
+            "id": "mash", "verb": "Mash", "short": "mash the chickpeas", "active": 2, "prep": true,
+            "text": "the chickpeas in the mixing bowl with a fork. Leave some lumps.",
+            "grid": "mash",
+            "children": [
+              {
+                "id": "drain", "verb": "Drain", "short": "drain the chickpeas", "active": 1, "prep": true,
+                "text": "the chickpeas in the sieve, rinse them under cold water and shake off the water.",
+                "grid": "drain",
+                "children": [{ "use": "chickpeas" }]
+              }
+            ]
+          },
+          {
+            "id": "chop", "verb": "Chop", "short": "chop the celery", "active": 2, "prep": true,
+            "text": "the celery into small pieces.",
+            "grid": "chop",
+            "children": [{ "use": "celery" }]
+          },
+          { "use": "mayo" }, { "use": "lemon" }, { "use": "mustard" }, { "use": "salt" }, { "use": "pepper" }
+        ]
+      },
+      { "use": "bread" }
+    ]
+  }
+}
